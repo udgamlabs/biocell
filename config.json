@@ -1,0 +1,17 @@
+{
+  "version": "2.1",
+  "n_genes": 3000,
+  "d_prior": 771,
+  "d_model": 384,
+  "n_layers": 4,
+  "n_heads": 6,
+  "d_ctx": 256,
+  "n_seeds": 3,
+  "files": [
+    "model_seed0.safetensors",
+    "model_seed1.safetensors",
+    "model_seed2.safetensors"
+  ],
+  "inference_pack": "inference_pack.npz",
+  "bio_atlas": "bio_atlas.json.gz"
+}
