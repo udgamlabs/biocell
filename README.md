@@ -14,7 +14,7 @@ BioCell is a 16.3M-parameter model from Udgam Labs. It predicts how human cells 
 - Rank ideas before lab time is spent. Each prediction carries a familiarity score: how close the gene and cell type are to what the model has seen.
 
 ### The numbers
-Arc Institute's Virtual Cell Challenge evaluator (cell-eval 0.8.2, vcc profile), genes never seen in training, three model copies averaged.
+Arc Institute's Virtual Cell Challenge evaluator (cell-eval 0.8.2, vcc profile), test genes held out of training (two exceptions, below), three model copies averaged.
 
 | Cell type (test genes) | DES | PDS | % of ceiling | KG-kNN baseline % |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ The command prints the full result as JSON.
 
 ## Results
 
-Every number in this section was scored with Arc Institute's Virtual Cell Challenge evaluator (cell-eval 0.8.2, vcc profile). Intervals are paired bootstrap 95% intervals. The test genes were held out of training. Unless a line says otherwise, the model is three copies averaged (a 3-seed ensemble).
+Every number in this section was scored with Arc Institute's Virtual Cell Challenge evaluator (cell-eval 0.8.2, vcc profile). Intervals are paired bootstrap 95% intervals. The test genes were held out of training, with two exceptions: STIL and PTPN1 were in training as switched-on single genes from the Norman 2019 data (see "Where it falls short"). Unless a line says otherwise, the model is three copies averaged (a 3-seed ensemble).
 
 Four terms, once:
 - **DES:** how well it finds which genes change. Higher is better.
@@ -162,9 +162,9 @@ Test set: Norman 2019, 24 gene pairs never seen in training, both genes switched
 
 ### Sanity check
 
-With the gene knowledge shuffled, the K562 score falls to chance: PDS 0.505, 2.5% of ceiling. So the scores depend on the gene knowledge it is given.
+With the gene knowledge shuffled, the K562 score falls to chance: PDS 0.505, 2.5% of ceiling. (This check used one copy of the model, not three.) So the scores depend on the gene knowledge it is given.
 
-### Confidence score
+### Familiarity score (`confidence` in the code)
 
 Each prediction carries a score the code calls `confidence`. It measures familiarity: how close the gene and cell type are to the training data. It is not a probability of being right. It tracks how well the model finds the changed genes (DES), in the cell types it trained on. It does not track PDS for the liver line or the stem cells. See the limits below.
 
@@ -176,12 +176,15 @@ On the liver line the single copy is clearly worse: PDS 0.581 against 0.609, a d
 
 ## Where it falls short
 
+- **Not a first look at the test genes.** They were scored three times: for our earlier version (v2.0), for one variant we tried, and for this version, and this version was chosen over that variant with those scores in view. About 15% of the K562 and RPE1 test genes (66 of 311 and 61 of 340) were also test genes in our earlier project. Read the scores as somewhat optimistic. In an independent re-check of v2.0, leaving those genes out moved our model, Scouter and the simple baseline about equally, and the PDS lead over Scouter held.
+- **Two test genes were seen in training in another form.** STIL (K562 and RPE1) and PTPN1 (RPE1) were in training as switched-on single genes from the Norman 2019 data. That is 1 of 311 and 2 of 340 test genes. In the re-check of v2.0, leaving them out changed nothing beyond the third decimal; we have not re-scored this version without them.
+- **The Scouter run may be under-trained.** We ran its official code with its default settings and our gene knowledge, and stopped it early on our validation genes. Its authors might get more from it.
 - **A long way from the ceiling.** It reaches 24 to 49% of what repeating the lab experiment scores. Most of the signal is still not captured.
 - **Liver line, size of change.** On the cell type it never trained on, MAE is 0.0833 against 0.0704 to 0.0729 for the simple baselines. It is worse by 0.010 to 0.013, with intervals clear of zero.
 - **Stem cells.** The H1 test has only 22 genes. The model is level with the simple baseline on DES and PDS, and worse on MAE (+0.004).
 - **Lower than our v2.0 on three cell types.** % of ceiling is 39.7 against 41.3 in K562, 48.7 against 51.2 in RPE1 and 36.4 against 38.7 in Jurkat. This version is higher on the liver line and the two-gene pairs.
 - **The Scouter comparison has no interval.** The scores are side by side on the same test genes. We do not claim a significant difference for this version. On DES the two are level.
-- **The confidence score is narrow.** It tracks DES in every cell type. It does not track PDS for the liver line or the stem cells, where the intervals cross zero. In stem cells the more confident half scores lower on PDS: 0.641 against 0.688.
+- **The familiarity score is narrow.** It tracks DES in every cell type. It does not track PDS for the liver line or the stem cells, where the intervals cross zero. In stem cells the more confident half scores lower on PDS: 0.641 against 0.688.
 - **One training-fit check did not pass.** In Jurkat, the gene MED27 scored 0.874 against a 0.90 bar.
 - **3,000 genes, not all 20,000.** Genes outside that set are not predicted.
 - **Gene switches only.** No drugs and no doses.
