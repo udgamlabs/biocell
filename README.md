@@ -38,7 +38,7 @@ On PDS it is ahead of the simple KG-kNN baseline in four cell types (K562 +0.093
 
 ### Try it and read more
 - **Simulator:** https://huggingface.co/spaces/udgamlabs/biocell · **Model page:** https://udgamlabs.com/models/biocell
-- **Weights:** https://huggingface.co/udgamlabs/biocell · **Write-up:** https://udgamlabs.com/blog/biocell · **Code:** https://github.com/udgamlabs/biocell
+- **Weights:** https://huggingface.co/udgamlabs/biocell · **Report:** https://udgamlabs.com/research/biocell · **Write-up:** https://udgamlabs.com/blog/biocell · **Code:** https://github.com/udgamlabs/biocell
 
 ## What's in this repo
 
@@ -211,7 +211,7 @@ It trained on four cell types (K562, RPE1, Jurkat, H1) and on the Norman 2019 tw
 | DepMap 24Q4 | Gene knowledge: genes that cells depend on together | CC BY 4.0 (Figshare+ 10.25452/figshare.plus.27993248) |
 | Gene Ontology | Gene knowledge: what each gene does | CC BY 4.0 (GO and GOA, release 2026-05-21) |
 
-The full write-up: https://udgamlabs.com/blog/biocell. These sources do not endorse this model.
+The report: https://udgamlabs.com/research/biocell; the write-up: https://udgamlabs.com/blog/biocell. These sources do not endorse this model.
 
 ## Intended use and limitations
 
